@@ -1,42 +1,195 @@
-# MNIST Image Classification using PyTorch
+# Deep Learning Image Classification using PyTorch
 
-## Objective
+## Internship Details
 
-This project is a complete beginner-friendly deep learning project for image classification. It trains a Convolutional Neural Network (CNN) using PyTorch to recognize handwritten digits from the MNIST dataset. Each image is a small grayscale picture of a digit from 0 to 9, and the model learns to classify each image into the correct digit class.
+**Company:** Codtech IT Solutions Private Limited  
+**Name:** Abhishek Sharma  
+**Intern ID:** CTIS9913  
+**Domain:** Data Science  
+**Duration:** 6 Weeks
 
-The project follows a full machine learning workflow: loading a public dataset, splitting training data into training and validation sets, building a CNN from scratch, training the model, saving the best model, evaluating on test data, and generating visual results. The code is split into small files so each part of the project is easy to understand.
+---
 
-## Dataset Used
+# Project Overview
 
-The project uses the MNIST dataset from `torchvision.datasets`. MNIST contains 60,000 training images and 10,000 test images. Every image has a size of 28 x 28 pixels and belongs to one of 10 classes. The dataset downloads automatically into the `data` folder the first time the scripts are run, so no manual dataset setup is needed.
+This project was developed as part of the Data Science Internship program at Codtech IT Solutions Private Limited. The objective of this task was to implement a Deep Learning model for Image Classification using PyTorch and generate visual representations of the model's performance.
 
-## Model Architecture
+The project focuses on classifying handwritten digit images using a Convolutional Neural Network (CNN). The model is trained on the widely used MNIST dataset and learns to identify digits ranging from 0 to 9. The complete workflow includes data preprocessing, model development, training, evaluation, result visualization, and GitHub deployment.
 
-The model is written from scratch using `torch.nn.Module`. It contains two convolution blocks followed by fully connected layers:
+This project provided practical exposure to Deep Learning concepts and helped in understanding how modern image classification systems are built and evaluated.
 
-- Convolution layer with 32 filters, ReLU activation, and MaxPooling
-- Convolution layer with 64 filters, ReLU activation, and MaxPooling
-- Flatten layer
-- Fully connected layer with 128 neurons
-- ReLU activation and Dropout
-- Final fully connected layer with 10 output logits
+---
 
-The model returns raw logits. This is correct for `CrossEntropyLoss` because PyTorch applies the needed softmax calculation internally during training.
+# Objective
 
-## How to Run
+The primary objective of this project was to:
 
-Open this folder in VS Code:
+- Understand the fundamentals of Deep Learning
+- Learn image classification using Convolutional Neural Networks (CNNs)
+- Implement a complete Deep Learning pipeline using PyTorch
+- Train and evaluate a CNN model on image data
+- Generate visualizations to analyze model performance
+- Organize the project using modular and maintainable code
+- Deploy the completed project on GitHub
 
-```bash
-code .
+---
+
+# Technologies and Libraries Used
+
+The project was implemented using the following technologies:
+
+- Python
+- PyTorch
+- TorchVision
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+
+These libraries were used for model development, dataset handling, visualization, evaluation, and numerical computations.
+
+---
+
+# Dataset Information
+
+The project uses the MNIST handwritten digit dataset available through TorchVision.
+
+### Dataset Features
+
+- 60,000 training images
+- 10,000 testing images
+- Grayscale images
+- Image size: 28 × 28 pixels
+- 10 output classes (digits 0–9)
+
+The dataset is automatically downloaded when the project is executed.
+
+---
+
+# Model Architecture
+
+A Convolutional Neural Network (CNN) was designed and implemented using PyTorch.
+
+The architecture includes:
+
+1. Convolution Layer (32 Filters)
+2. ReLU Activation Function
+3. Max Pooling Layer
+4. Convolution Layer (64 Filters)
+5. ReLU Activation Function
+6. Max Pooling Layer
+7. Flatten Layer
+8. Fully Connected Layer (128 Neurons)
+9. Dropout Layer
+10. Output Layer (10 Classes)
+
+The CNN automatically learns important image features and uses them to classify handwritten digits accurately.
+
+---
+
+# Project Workflow
+
+## Data Preparation
+
+- Dataset loading
+- Tensor conversion
+- Data normalization
+- Train-validation split
+- DataLoader implementation
+
+## Model Development
+
+- CNN architecture creation
+- Layer configuration
+- Feature extraction setup
+- Classification layer implementation
+
+## Model Training
+
+- Forward propagation
+- Loss calculation
+- Backpropagation
+- Weight optimization using Adam Optimizer
+- Validation monitoring
+
+## Model Evaluation
+
+- Accuracy calculation
+- Classification report generation
+- Confusion matrix analysis
+- Prediction verification
+
+## Result Visualization
+
+- Accuracy and Loss Curves
+- Confusion Matrix Heatmap
+- Sample Prediction Visualization
+
+---
+
+# Results
+
+The trained CNN model achieved high classification accuracy on the MNIST dataset.
+
+Generated outputs include:
+
+- Training and validation performance graphs
+- Confusion matrix visualization
+- Sample image predictions
+- Training history records
+- Saved trained model files
+
+The model successfully learned handwritten digit patterns and produced reliable predictions on unseen test data.
+
+---
+
+# Repository Structure
+
+```text
+Task2/
+│
+├── data_loader.py
+├── model.py
+├── train.py
+├── evaluate.py
+├── visualize.py
+├── README.md
+├── requirements.txt
+│
+├── models/
+│   ├── best_model.pth
+│   └── final_model.pth
+│
+├── outputs/
+│   ├── accuracy_loss_graph.png
+│   ├── confusion_matrix.png
+│   ├── sample_predictions.png
+│   └── training_history.json
 ```
 
-Use the VS Code terminal from this project folder. This PC has Python 3.14 as the default `python`, but PyTorch is working correctly on Python 3.12. The scripts automatically restart with Python 3.12 when needed.
+# Learning Outcomes
 
-Install the required libraries directly on the computer:
+Through this project, I gained practical knowledge of:
+
+- Deep Learning fundamentals
+- Image Classification
+- Convolutional Neural Networks (CNNs)
+- PyTorch framework
+- Dataset preprocessing
+- Model training and evaluation
+- Performance visualization
+- GitHub project deployment
+
+This project significantly improved my understanding of Deep Learning workflows and provided hands-on experience in building and evaluating neural network models.
+
+---
+
+# How to Run
+
+Install dependencies:
 
 ```bash
-py -3.12 -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 Train the model:
@@ -45,31 +198,20 @@ Train the model:
 python train.py
 ```
 
-Evaluate the trained model:
+Evaluate the model:
 
 ```bash
 python evaluate.py
 ```
 
-Optional custom training command:
+Generate visualizations:
 
 ```bash
-python train.py --epochs 10 --batch-size 64 --learning-rate 0.001
+python visualize.py
 ```
 
-## Results Summary
+---
 
-After training, the best validation model is saved as `models/best_model.pth`, and the final model is saved as `models/final_model.pth`. MNIST is a clean beginner dataset, so this CNN usually reaches strong accuracy after a few epochs. With the default 5 epochs, the test accuracy should normally be high, often around 98 percent or better depending on the machine and random training behavior.
+# Conclusion
 
-The evaluation script prints the test accuracy and a classification report in the terminal. It also saves visualizations inside the `outputs` folder. Correct sample predictions are displayed in green, and incorrect predictions are displayed in red.
-
-## Output Files
-
-- `outputs/accuracy_loss_graph.png`: training and validation loss/accuracy curves
-- `outputs/confusion_matrix.png`: confusion matrix heatmap for test predictions
-- `outputs/sample_predictions.png`: sample test images with predicted and true labels
-- `outputs/training_history.json`: saved loss and accuracy values for every epoch
-
-## Libraries Used
-
-This project uses PyTorch, TorchVision, Matplotlib, Seaborn, Scikit-learn, and NumPy. The code is intentionally simple, modular, and commented so beginners can follow the purpose of each file and understand the complete image classification pipeline.
+This project successfully fulfilled the internship task requirement of implementing a Deep Learning model for Image Classification using PyTorch. A Convolutional Neural Network was developed, trained, evaluated, and visualized using the MNIST dataset. The project demonstrates the complete Deep Learning pipeline from data preparation to model deployment and serves as a strong foundation for future work in Artificial Intelligence and Machine Learning.
